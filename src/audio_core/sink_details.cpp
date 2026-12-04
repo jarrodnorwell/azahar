@@ -11,6 +11,12 @@
 #ifdef HAVE_SDL2
 #include "audio_core/sdl2_sink.h"
 #endif
+#ifdef HAVE_SDL3
+#include "audio_core/sdl3_sink.h"
+#endif
+#ifdef HAVE_COREAUDIO
+#include "audio_core/coreaudio_sink.h"
+#endif
 #ifdef HAVE_LIBRETRO
 #include "audio_core/libretro_sink.h"
 #endif
@@ -26,6 +32,13 @@ namespace AudioCore {
 namespace {
 // sink_details is ordered in terms of desirability, with the best choice at the top.
 constexpr std::array sink_details = {
+#ifdef HAVE_COREAUDIO
+    SinkDetails{SinkType::CoreAudio, "CoreAudio",
+                [](std::string_view device_id) -> std::unique_ptr<Sink> {
+                    return std::make_unique<CoreAudioSink>(std::string(device_id));
+                },
+                &ListCoreAudioSinkDevices},
+#endif
 #ifdef HAVE_LIBRETRO
     SinkDetails{SinkType::LibRetro, "libretro",
                 [](std::string_view device_id) -> std::unique_ptr<Sink> {
@@ -53,6 +66,13 @@ constexpr std::array sink_details = {
                     return std::make_unique<SDL2Sink>(std::string(device_id));
                 },
                 &ListSDL2SinkDevices},
+#endif
+#ifdef HAVE_SDL3
+    SinkDetails{SinkType::SDL3, "SDL3",
+                [](std::string_view device_id) -> std::unique_ptr<Sink> {
+                    return std::make_unique<SDL3Sink>(std::string(device_id));
+                },
+                &ListSDL3SinkDevices},
 #endif
     SinkDetails{SinkType::Null, "None",
                 [](std::string_view device_id) -> std::unique_ptr<Sink> {

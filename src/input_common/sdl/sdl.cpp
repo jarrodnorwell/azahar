@@ -6,11 +6,15 @@
 #ifdef HAVE_SDL2
 #include "input_common/sdl/sdl_impl.h"
 #endif
+#ifdef HAVE_SDL3
+#include "input_common/sdl/sdl3_impl.h"
+#endif
+
 
 namespace InputCommon::SDL {
 
 std::unique_ptr<State> Init() {
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     return std::make_unique<SDLState>();
 #else
     return std::make_unique<NullState>();

@@ -203,7 +203,7 @@ std::string GenerateAnalogParamFromKeys(int key_up, int key_down, int key_left, 
 Common::ParamPackage GetControllerButtonBinds(const Common::ParamPackage& params, int button) {
     const auto native_button{static_cast<Settings::NativeButton::Values>(button)};
     const auto engine{params.Get("engine", "")};
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     if (engine == "sdl") {
         return dynamic_cast<SDL::SDLState*>(sdl.get())->GetSDLControllerButtonBind(params,
                                                                                    native_button);
@@ -220,7 +220,7 @@ Common::ParamPackage GetControllerButtonBinds(const Common::ParamPackage& params
 Common::ParamPackage GetControllerAnalogBinds(const Common::ParamPackage& params, int analog) {
     const auto native_analog{static_cast<Settings::NativeAnalog::Values>(analog)};
     const auto engine{params.Get("engine", "")};
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     if (engine == "sdl") {
         return dynamic_cast<SDL::SDLState*>(sdl.get())->GetSDLControllerAnalogBindByGUID(
             params.Get("guid", "0"), params.Get("port", 0), native_analog);
@@ -242,7 +242,7 @@ void ReloadInputDevices() {
 }
 
 BatteryState GetSystemBatteryState() {
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     BatteryState new_state{};
     sdl->GetSystemBatteryState(new_state.percentage, new_state.charging);
     return new_state;
@@ -256,7 +256,7 @@ namespace Polling {
 std::vector<std::unique_ptr<DevicePoller>> GetPollers(DeviceType type) {
     std::vector<std::unique_ptr<DevicePoller>> pollers;
 
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     pollers = sdl->GetPollers(type);
 #endif
 #ifdef ENABLE_GCADAPTER

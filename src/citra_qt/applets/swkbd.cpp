@@ -25,13 +25,16 @@
 #ifdef HAVE_SDL2
 #include <SDL.h>
 #endif
+#ifdef HAVE_SDL3
+#include <SDL3/SDL.h>
+#endif
 
 namespace {
 constexpr int CONTROLLER_POLL_INTERVAL_MS = 16;
 constexpr float CIRCLE_PAD_DIRECTION_THRESHOLD = 0.5f;
 
 void PumpAppletInputEvents() {
-#ifdef HAVE_SDL2
+#if (defined(HAVE_SDL2) || defined(HAVE_SDL3))
     if (SDL_WasInit(SDL_INIT_GAMECONTROLLER) != 0) {
         SDL_PumpEvents();
         SDL_GameControllerUpdate();
