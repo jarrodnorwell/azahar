@@ -106,3 +106,6 @@
 [submodule "microtar"]
 	path = externals/microtar
 	url = https://github.com/azahar-emu/microtar
+[submodule "externals/sdl3/SDL"]
+	path = externals/sdl3/SDL
+	url = https://github.com/libsdl-org/sdl
